@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8 drawings and stuff</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      color: #222;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    /* Simple responsive grid for the 8 artworks */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    canvas {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #fff;
+    }
+
+    .title {
+      font-weight: bold;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>8 drawings and stuff</h1>
+  <p>Each artwork is drawn on a 200 &times; 200 HTML5 Canvas using basic 2D drawing properties.</p>
+
+  <div class="gallery">
+    <div class="card">
+      <canvas id="art1" width="200" height="200"></canvas>
+      <div class="title">1. Simple House</div>
+      <div class="subtitle">fillRect, strokeRect, moveTo, lineTo</div>
+    </div>
+
+    <div class="card">
+      <canvas id="art2" width="200" height="200"></canvas>
+      <div class="title">2. Smiling Face</div>
+      <div class="subtitle">arc, fillStyle, strokeStyle, lineWidth</div>
+    </div>
+
+    <div class="card">
+      <canvas id="art3" width="200" height="200"></canvas>
+      <div class="title">3. Linear Gradient Sunset</div>
+      <div class="subtitle">createLinearGradient, addColorStop</div>
+    </div>
+
+    <div class="card">
+      <canvas id="art4" width="200" height="200"></canvas>
+      <div class="title">4. Target Bullseye</div>
+      <div class="subtitle">Concentric circles with arc()</div>
+    </div>
+
+    <div class="card">
+      <canvas id="art5" width="200" height="200"></canvas>
+      <div class="title">5. Five-Point Star</div>
+      <div class="subtitle">beginPath, lineTo, closePath, fill</div>
+    </div>
+
+    <div class="card">
+      <canvas id="art6" width="200" height="200"></canvas>
+      <div class="title">6. Simple Tree &amp; Hills</div>
+      <div class="subtitle">quadraticCurveTo, arc, fillRect</div>
+    </div>
+
+    <div class="card">
+      <canvas id="art7" width="200" height="200"></canvas>
+      <div class="title">7. Overlapping Circles</div>
+      <div class="subtitle">globalAlpha, fillStyle</div>
+    </div>
+
+    <div class="card">
+      <canvas id="art8" width="200" height="200"></canvas>
+      <div class="title">8. Rotating Pinwheel</div>
+      <div class="subtitle">translate, rotate, fillRect</div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Simple House (fillRect, strokeRect, moveTo, lineTo)
+    const ctx1 = document.getElementById('art1').getContext('2d');
+    ctx1.fillStyle = '#87ceeb'; // Sky
+    ctx1.fillRect(0, 0, 200, 150);
+    ctx1.fillStyle = '#7ec850'; // Grass
+    ctx1.fillRect(0, 150, 200, 50);
+
+    // House walls
+    ctx1.fillStyle = '#ffe4b5';
+    ctx1.fillRect(50, 85, 100, 75);
+    ctx1.strokeStyle = '#333';
+    ctx1.lineWidth = 2;
+    ctx1.strokeRect(50, 85, 100, 75);
+
+    // Roof triangle
+    ctx1.beginPath();
+    ctx1.moveTo(40, 85);
+    ctx1.lineTo(100, 35);
+    ctx1.lineTo(160, 85);
+    ctx1.closePath();
+    ctx1.fillStyle = '#d9534f';
+    ctx1.fill();
+    ctx1.stroke();
+
+    // Door & Window
+    ctx1.fillStyle = '#8b4513';
+    ctx1.fillRect(88, 115, 24, 45);
+    ctx1.fillStyle = '#add8e6';
+    ctx1.fillRect(60, 100, 20, 20);
+    ctx1.strokeRect(60, 100, 20, 20);
+
+    // 2. Smiling Face (arc, fillStyle, strokeStyle, lineWidth)
+    const ctx2 = document.getElementById('art2').getContext('2d');
+    ctx2.fillStyle = '#f0f4ff';
+    ctx2.fillRect(0, 0, 200, 200);
+
+    // Head circle
+    ctx2.beginPath();
+    ctx2.arc(100, 100, 70, 0, Math.PI * 2);
+    ctx2.fillStyle = '#ffd93d';
+    ctx2.fill();
+    ctx2.lineWidth = 4;
+    ctx2.strokeStyle = '#333';
+    ctx2.stroke();
+
+    // Left & Right Eyes
+    ctx2.fillStyle = '#333';
+    ctx2.beginPath();
+    ctx2.arc(75, 80, 8, 0, Math.PI * 2);
+    ctx2.arc(125, 80, 8, 0, Math.PI * 2);
+    ctx2.fill();
+
+    // Smile arc
+    ctx2.beginPath();
+    ctx2.arc(100, 105, 40, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx2.lineWidth = 5;
+    ctx2.lineCap = 'round';
+    ctx2.stroke();
+
+    // 3. Linear Gradient Sunset (createLinearGradient, addColorStop)
+    const ctx3 = document.getElementById('art3').getContext('2d');
+    const skyGrad = ctx3.createLinearGradient(0, 0, 0, 130);
+    skyGrad.addColorStop(0, '#2c3e50');
+    skyGrad.addColorStop(0.5, '#e74c3c');
+    skyGrad.addColorStop(1, '#f1c40f');
+    ctx3.fillStyle = skyGrad;
+    ctx3.fillRect(0, 0, 200, 130);
+
+    // Setting sun
+    ctx3.beginPath();
+    ctx3.arc(100, 130, 32, Math.PI, 0);
+    ctx3.fillStyle = '#fff3b0';
+    ctx3.fill();
+
+    // Ocean gradient
+    const seaGrad = ctx3.createLinearGradient(0, 130, 0, 200);
+    seaGrad.addColorStop(0, '#f39c12');
+    seaGrad.addColorStop(1, '#1a252f');
+    ctx3.fillStyle = seaGrad;
+    ctx3.fillRect(0, 130, 200, 70);
+
+    // 4. Target Bullseye (Concentric circles with arc)
+    const ctx4 = document.getElementById('art4').getContext('2d');
+    const rings = [
+      { radius: 85, color: '#e63946' },
+      { radius: 68, color: '#ffffff' },
+      { radius: 51, color: '#e63946' },
+      { radius: 34, color: '#ffffff' },
+      { radius: 17, color: '#e63946' }
+    ];
+
+    rings.forEach(ring => {
+      ctx4.beginPath();
+      ctx4.arc(100, 100, ring.radius, 0, Math.PI * 2);
+      ctx4.fillStyle = ring.color;
+      ctx4.fill();
+    });
+
+    // 5. Star / Polygon (beginPath, lineTo, closePath, fill)
+    const ctx5 = document.getElementById('art5').getContext('2d');
+    ctx5.fillStyle = '#1e293b';
+    ctx5.fillRect(0, 0, 200, 200);
+
+    ctx5.beginPath();
+    const spikes = 5;
+    const outerR = 75;
+    const innerR = 32;
+    for (let i = 0; i < spikes * 2; i++) {
+      const r = i % 2 === 0 ? outerR : innerR;
+      const angle = (i * Math.PI) / spikes - Math.PI / 2;
+      const x = 100 + Math.cos(angle) * r;
+      const y = 105 + Math.sin(angle) * r;
+      if (i === 0) ctx5.moveTo(x, y);
+      else ctx5.lineTo(x, y);
+    }
+    ctx5.closePath();
+    ctx5.fillStyle = '#facc15';
+    ctx5.fill();
+    ctx5.lineWidth = 3;
+    ctx5.strokeStyle = '#fef08a';
+    ctx5.stroke();
+
+    // 6. Simple Tree & Hills (quadraticCurveTo, arc, fillRect)
+    const ctx6 = document.getElementById('art6').getContext('2d');
+    ctx6.fillStyle = '#dbeafe';
+    ctx6.fillRect(0, 0, 200, 200);
+
+    // Rolling hill using quadraticCurveTo
+    ctx6.beginPath();
+    ctx6.moveTo(0, 150);
+    ctx6.quadraticCurveTo(100, 105, 200, 155);
+    ctx6.lineTo(200, 200);
+    ctx6.lineTo(0, 200);
+    ctx6.closePath();
+    ctx6.fillStyle = '#4ade80';
+    ctx6.fill();
+
+    // Tree trunk
+    ctx6.fillStyle = '#78350f';
+    ctx6.fillRect(90, 95, 20, 50);
+
+    // Tree leafy crown
+    ctx6.fillStyle = '#16a34a';
+    ctx6.beginPath();
+    ctx6.arc(100, 75, 32, 0, Math.PI * 2);
+    ctx6.arc(78, 92, 22, 0, Math.PI * 2);
+    ctx6.arc(122, 92, 22, 0, Math.PI * 2);
+    ctx6.fill();
+
+    // 7. Abstract Overlapping Circles (globalAlpha, fillStyle)
+    const ctx7 = document.getElementById('art7').getContext('2d');
+    ctx7.globalAlpha = 0.65;
+
+    const circles = [
+      { x: 100, y: 75, r: 48, color: '#ef4444' },
+      { x: 75, y: 120, r: 48, color: '#3b82f6' },
+      { x: 125, y: 120, r: 48, color: '#eab308' }
+    ];
+
+    circles.forEach(c => {
+      ctx7.beginPath();
+      ctx7.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      ctx7.fillStyle = c.color;
+      ctx7.fill();
+    });
+    ctx7.globalAlpha = 1.0;
+
+    // 8. Rotating Sunburst / Pinwheel (translate, rotate, fillRect)
+    const ctx8 = document.getElementById('art8').getContext('2d');
+    ctx8.fillStyle = '#fefce8';
+    ctx8.fillRect(0, 0, 200, 200);
+
+    ctx8.save();
+    ctx8.translate(100, 100); // Move origin to canvas center
+
+    const colors = ['#f97316', '#06b6d4', '#8b5cf6', '#10b981'];
+    for (let i = 0; i < 12; i++) {
+      ctx8.rotate(Math.PI / 6); // Rotate 30 degrees each step
+      ctx8.fillStyle = colors[i % colors.length];
+      ctx8.fillRect(12, -6, 65, 12);
+    }
+
+    // Center pin
+    ctx8.beginPath();
+    ctx8.arc(0, 0, 12, 0, Math.PI * 2);
+    ctx8.fillStyle = '#1e293b';
+    ctx8.fill();
+    ctx8.restore();
+  </script>
+</body>
+</html>
